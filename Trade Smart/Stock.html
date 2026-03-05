@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADE SMART</title>
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@3.4.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+    }
+    
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      background: #f5f9f5; 
+      margin: 0; 
+      padding: 0; 
+      color: #333;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #0a5831, #1e8555);
+      padding: 20px 0;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(10,88,49,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTAgMCBMIDUwIDAgTCA1MCA1MCBMIDAgNTAgWiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+      opacity: 0.3;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    .tagline {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid #0a5831;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(30, 133, 85, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(30, 133, 85, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(30, 133, 85, 0); }
+    }
+    
+    @keyframes stockMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+    
+    .control-group {
+      margin-bottom: 15px;
+    }
+    
+    .control-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #0a5831;
+    }
+    
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cce5d5;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      background-color: #f9fcf9;
+    }
+    
+    input:focus {
+      border-color: #1e8555;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 133, 85, 0.1);
+    }
+    .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+}
+
+/* Optional: Improve mobile table usability */
+.table-responsive table {
+  min-width: 600px; /* or whatever your minimum needed width is */
+}
+
+    button {
+      padding: 10px 16px;
+      background: #1e8555;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 4px rgba(30, 133, 85, 0.2);
+    }
+    
+    button:hover {
+      background: #0a5831;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(30, 133, 85, 0.3);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    .btn-buy {
+      background: #1e8555;
+    }
+    
+    .btn-sell {
+      background: #d32f2f;
+    }
+    
+    .btn-trigger {
+      background: #4caf50;
+    }
+    
+    .indicator-btn {
+      margin-right: 5px;
+      padding: 5px 10px;
+      background: #cce5d5;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #0a5831;
+      font-weight: 500;
+    }
+    
+    .indicator-btn:hover {
+      background: #a5d6b7;
+    }
+    
+    .indicator-btn.active {
+      background: #1e8555;
+      color: white;
+    }
+    
+    .chart-container {
+      height: 450px;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid #e0f2e9;
+      position: relative;
+    }
+    
+    .chart-loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    
+    .chart-loader.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e0f2e9;
+      border-top: 4px solid #1e8555;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      overflow: hidden;
+      table-layout: fixed;
+      word-wrap: break-word;
+    }
+    
+    th, td {
+      border: 1px solid #e0f2e9;
+      padding: 12px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    
+    th {
+      background: #e0f2e9;
+      font-weight: 600;
+      color: #0a5831;
+    }
+    
+    tr:nth-child(even) {
+      background-color: #f9fcf9;
+    }
+    
+    tr:hover {
+      background-color: #eaf7ef;
+    }
+    
+    .summary {
+      background: linear-gradient(135deg, #0a5831, #1e8555);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      font-weight: 500;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(10,88,49,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .summary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTAwIj48cGF0aCBkPSJNMCAxMDBMNTAgNTBMNzUgNzVMMTAwIDI1TDEyNSA1MEwxNTAgMTBMMTc1IDQwTDIwMCAxNSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMykiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==');
+      background-size: cover;
+      opacity: 0.1;
+    }
+    
+    .summary div {
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .summary span {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .positive {
+      color: #2e7d32;
+    }
+    
+    .negative {
+      color: #c62828;
+    }
+    
+    #suggestions {
+      background: white;
+      border: 1px solid #cce5d5;
+      border-radius: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      position: absolute;
+      z-index: 999;
+      width: 100%;
+      display: none;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    #suggestions div {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    #suggestions div:hover {
+      background: #eaf7ef;
+    }
+    
+    .price-display {
+      display: inline-block;
+      background: #eaf7ef;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #cce5d5;
+      font-weight: 600;
+      color: #0a5831;
+      animation: pulse 2s infinite;
+    }
+    
+    .stock-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      background: #f9fcf9;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #e0f2e9;
+    }
+    
+    .stock-icon {
+      margin-right: 10px;
+      width: 32px;
+      height: 32px;
+      display: inline-block;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzBlOGE0NCI+PHBhdGggZD0iTTIwLDEyVjZIMjFWNEg0QzIuODksNCwyLDQuODksMiw2VjE4QTIsMiAwIDAsNCw0LDIwSDIyVjE4SDRWNkgyMFYxMkg2TDEwLDE2TDE0LDEySDE2TDEyLDE2TDgsMTJINlY4SDIwVjEyWiIgLz48L3N2Zz4=');
+    }
+    
+    .market-icon {
+      display: flex;
+      width: 100%;
+      height: 80px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      gap: 40px;
+    }
+
+    /* Nifty/Sensex/BankNifty Live Container */
+    .market-live-container {
+      display: flex;
+      gap: 30px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .market-live-box {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      border-left: 6px solid #0a5831;
+      min-width: 150px;
+      text-align: center;
+      font-weight: 600;
+      color: #0a5831;
+      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .market-live-box .label {
+      font-weight: 400;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #1e8555;
+    }
+
+    .market-live-box .value {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .market-live-box .percent {
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .market-live-box.positive .percent {
+      color: #2e7d32;
+      font-weight: 700;
+    }
+
+    .market-live-box.negative .percent {
+      color: #c62828;
+      font-weight: 700;
+    }
+    
+    .market-animation {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(30,133,85,0.05) 0%, rgba(30,133,85,0.2) 50%, rgba(30,133,85,0.05) 100%);
+      background-size: 200% 100%;
+      animation: stockMove 3s infinite;
+    }
+    
+    .market-line {
+      position: relative;
+      width: 90%;
+      height: 40px;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwIj48cGF0aCBkPSJNMCAxMDBMNTAgNTBMOTAgNzBMMTMwIDQwTDE3MCA3MEwyMTAgMjBMMjUwIDUwTDI5MCAzMEwzMzAgNjBMNDAwIDMwTDQyMCA3MEw0NjAgMjBMNTAwIDYwTDU0MCA0MEw1ODAgMTBMNjIwIDUwTDY2MCAzMEw3MDAgNjBMNzQwIDIwTDc1MCA0MEw4MDAgNjAiIHN0cm9rZT0iIzFlODU1NSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTAgMTAwTDUwIDUwTDkwIDcwTDEzMCA0MEwxNzAgNzBMMjEwIDIwTDI1MCA1MEwyOTAgMzBMMzMwIDYwTDQwMCAzMEw0MjAgNzBMNDYwIDIwTDUwMCA2MEw1NDAgNDBMNTgwIDEwTDYyMCA1MEw2NjAgMzBMNzAwIDYwTDc0MCAyMEw3NTAgNDBMODAwIDYwTDgwMCAxMDBMMCAxMDBaIiBmaWxsPSJyZ2JhKDMwLCAxMzMsIDg1LCAwLjEpIi8+PC9zdmc+');
+      background-repeat: no-repeat;
+      background-size: cover;
+      z-index: 2;
+    }
+    
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .market-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    
+    .stat-box {
+      background: white;
+      border-radius: 8px;
+      padding: 12px 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      flex: 1;
+      margin: 0 5px;
+      text-align: center;
+      border-top: 3px solid #1e8555;
+      transition: transform 0.3s;
+    }
+    
+    .stat-box:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #0a5831;
+    }
+    
+    .stat-box p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      color: #0a5831;
+      font-size: 14px;
+      border-top: 1px solid #cce5d5;
+    }
+    
+    .notifications {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      max-width: 300px;
+    }
+    
+    .notification {
+      background: white;
+      border-left: 4px solid #1e8555;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: slideIn 0.5s forwards;
+      transition: all 0.3s;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .notification.error {
+      border-left: 4px solid #c62828;
+    }
+    
+    .notification.success {
+      border-left: 4px solid #2e7d32;
+    }
+    
+    .notification h4 {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+    }
+    
+    .notification p {
+      margin: 0;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .badge {
+      display: inline-block;
+      background: #e0f2e9;
+      color: #0a5831;
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .badge.active {
+      background: #0a5831;
+      color: white;
+    }
+    
+    .profit-animation {
+      animation: profitPulse 2s infinite;
+    }
+    
+    @keyframes profitPulse {
+      0% { color: #2e7d32; }
+      50% { color: #43a047; text-shadow: 0 0 5px rgba(67, 160, 71, 0.5); }
+      100% { color: #2e7d32; }
+    }
+    
+    .loss-animation {
+      animation: lossPulse 2s infinite;
+    }
+    
+    @keyframes lossPulse {
+      0% { color: #c62828; }
+      50% { color: #e53935; text-shadow: 0 0 5px rgba(229, 57, 53, 0.5); }
+      100% { color: #c62828; }
+    }
+    
+    /* Live indicator animation */
+    .live-indicator {
+      display: inline-block;
+      position: relative;
+      width: 10px;
+      height: 10px;
+      background-color: #2e7d32;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: live 1.5s ease infinite;
+    }
+    
+    @keyframes live {
+      0% { transform: scale(0.75); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
+      100% { transform: scale(0.75); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+    }
+
+    /* Hover effects */
+    .stock-info:hover {
+      border-color: #1e8555;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .market-stats {
+        flex-direction: column;
+      }
+      
+      .stat-box {
+        margin: 5px 0;
+      }
+      
+      .header h1 {
+        font-size: 24px;
+      }
+      
+      .summary {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .market-live-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+    /* Table Buy/Sell controls vertical layout */
+    .table-control-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-table {
+      width: 80px;
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+
+    .btn-buy-table {
+      background-color: #1e8555;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-buy-table:hover {
+      background-color: #0a5831;
+    }
+
+    .btn-sell-table {
+      background-color: #d32f2f;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-sell-table:hover {
+      background-color: #a12323;
+    }
+  </style>
+</head>
+<body>
+ <div class="notifications" id="notificationContainer"></div>
+  
+  <div class="header">
+    <div class="container">
+      <h1>Trade Smart</h1>
+      <div class="tagline">Experience real-time trading with advanced market simulation</div>
+    </div>
+  </div>
+  
+  <div class="container">
+    <!-- NEW: Live NIFTY, SENSEX, BANK NIFTY at top -->
+    <div class="market-live-container" style="margin-bottom: 20px;">
+      <div class="market-live-box positive" id="liveNifty">
+        <div class="label">NIFTY</div>
+        <div class="value" id="niftyValue">--</div>
+        <div class="percent" id="niftyPercent">--</div>
+      </div>
+      <div class="market-live-box positive" id="liveSensex">
+        <div class="label">SENSEX</div>
+        <div class="value" id="sensexValue">--</div>
+        <div class="percent" id="sensexPercent">--</div>
+      </div>
+      <div class="market-live-box positive" id="liveBankNifty">
+        <div class="label">BANK NIFTY</div>
+        <div class="value" id="bankNiftyValue">--</div>
+        <div class="percent" id="bankNiftyPercent">--</div>
+      </div>
+    </div>
+
+    <div class="market-icon">
+      <div class="market-animation"></div>
+      <div class="market-line"></div>
+    </div>
+    
+    <div class="market-stats" style="display:none;">
+      <div class="stat-box">
+        <h3>NIFTY</h3>
+        <p>18,245.32 <small class="positive">+1.2%</small></p>
+      </div>
+      <div class="stat-box">
+        <h3>SENSEX</h3>
+        <p>60,521.45 <small class="positive">+0.9%</small></p>
+      </div>
+      <div class="stat-box">
+        <h3>BANK NIFTY</h3>
+        <p>44,325.10 <small class="positive">+1.5%</small></p>
+      </div>
+      <div class="stat-box">
+        <h3>Market Status</h3>
+        <p style="color: #2e7d32;"><span class="live-indicator"></span>OPEN</p>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="control-group">
+        <label for="initAmount">Initial Trading Amount (₹)</label>
+        <input id="initAmount" type="number" step="1000" value="100000" onchange="setInitialAmount()" />
+      </div>
+      
+      <div class="stock-info">
+        <div>
+          <div class="control-group" style="position: relative;">
+            <label for="stockSearch">Search Stock</label>
+            <div style="display: flex;">
+              <span class="stock-icon"></span>
+              <input id="stockSearch" type="text" placeholder="Enter Stock Script (e.g. NIFTYMAY25)" oninput="showSuggestions()" autocomplete="off" />
+              <div id="suggestions"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <button onclick="searchStock()" class="btn-search">Search</button>
+          <span>Current Price: <span class="price-display">₹ <span id="livePrice">--</span></span></span>
+        </div>
+      </div>
+      
+      <div class="action-grid">
+        <div class="control-group">
+          <label for="buyMarketQty">Buy Market Qty (x25)</label>
+          <div style="display: flex; gap: 10px;">
+            <input id="buyMarketQty" type="number" step="25" value="25" />
+            <button class="btn-buy" onclick="buyAtMarketPrice()">Buy at Market</button>
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <label for="sellQty">Sell Market Qty (x25)</label>
+          <div style="display: flex; gap: 10px;">
+            <input id="sellQty" type="number" step="25" value="25" />
+            <button class="btn-sell" onclick="sellAtMarketPrice()">Sell at Market</button>
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <label for="buyPrice">Buy Target Price</label>
+          <input id="buyPrice" type="number" step="0.1" placeholder="Target Buy Price" />
+        </div>
+        
+        <div class="control-group">
+          <label for="buyQty">Buy Target Qty (x25)</label>
+          <div style="display: flex; gap: 10px;">
+            <input id="buyQty" type="number" step="25" value="25" />
+            <button class="btn-trigger" onclick="setBuyTrigger()">Set Buy Target</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="sellTargetPrice">Sell Target Price</label>
+          <input id="sellTargetPrice" type="number" step="0.1" placeholder="Target Sell Price" />
+        </div>
+        
+        <div class="control-group">
+          <label for="sellTargetQty">Sell Target Qty (x25)</label>
+          <div style="display: flex; gap: 10px;">
+            <input id="sellTargetQty" type="number" step="25" value="25" />
+            <button class="btn-trigger" onclick="setSellTrigger()">Set Sell Target</button>
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <label for="stopLoss">Stop Loss Price</label>
+          <input id="stopLoss" type="number" step="0.1" placeholder="Stop Loss Price" />
+        </div>
+        
+        <div class="control-group">
+          <label for="stopLossQty">Stop Loss Qty (x25)</label>
+          <div style="display: flex; gap: 10px;">
+            <input id="stopLossQty" type="number" step="25" value="25" />
+            <button class="btn-trigger" onclick="setStopLossTarget()">Set Stop Loss</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="chart-container">
+      <div class="chart-loader" id="chartLoader">
+        <div class="spinner"></div>
+      </div>
+      <div id="chart" style="width: 100%; height: 100%;"></div>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="margin-top: 0;">Technical Indicators</h3>
+      <div>
+        <button class="indicator-btn" onclick="addIndicator('sma')">SMA</button>
+        <button class="indicator-btn" onclick="addIndicator('ema')">EMA</button>
+        <button class="indicator-btn" onclick="addIndicator('bollinger')">Bollinger Bands</button>
+        <button class="indicator-btn" onclick="addIndicator('macd')">MACD</button>
+        <button class="indicator-btn" onclick="addIndicator('rsi')">RSI</button>
+        <button class="indicator-btn" onclick="clearIndicators()">Clear All</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+    <table id="investmentTable">
+      <thead>
+        <tr>
+          <th>Script</th>
+          <th>Buy Qty</th>
+          <th>Buy Rate</th>
+          <th>Sell Qty</th>
+          <th>Sell Rate</th>
+          <th>Net Qty</th>
+          <th>LTP</th>
+          <th>MTM</th>
+          <th>BPL</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Stop Loss</th>
+          <th>SL Qty</th>
+          <th>Sell Target</th>
+        </tr>
+      </thead>
+      <tbody id="investmentBody"></tbody>
+    </table>
+    </div>
+    
+    <div class="summary">
+      <div>Current Amount: ₹<span id="currentAmount">100000.00</span></div>
+      <div>Total Profit/Loss: ₹<span id="totalPL" class="profit-animation">0.00</span></div>
+      <div>Day's P/L: ₹<span id="dayPL">0.00</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Trade Smart Market Simulator | This is a simulation platform for educational purposes only.</p>
+  </div>
+
+  <script>
+   
+    let chart, candleSeries, updateInterval;
+    let priceLine;
+    let currentAmount = 100000;
+    let initialAmount = 100000;
+    let investments = [];
+    let buyTriggers = [];
+    let sellTriggers = [];
+    let stopLossTriggers = [];
+    let currentScript = "";
+    let candleData = [];
+    let indicators = {};
+    const scriptSuggestions = [...Array.from({length: 12}, (_, i) => `NIFTY${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}25`),
+      ...Array.from({length: 12}, (_, i) => `BANKNIFTY${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}25`)];
+
+    
+    const basePrices = {};
+    scriptSuggestions.forEach(script => {
+      basePrices[script] = 100 + Math.floor(Math.random() * 1900); 
+    });
+
+    
+    const liveMarketData = {
+      nifty: { value: 18245.32, percent: 1.2 },
+      sensex: { value: 60521.45, percent: 0.9 },
+      bankNifty: { value: 44325.10, percent: 1.5 }
+    };
+
+    function updateLiveMarketUI() {
+      function updateBox(idPrefix, data) {
+        const box = document.getElementById(idPrefix + 'Value');
+        const percentBox = document.getElementById(idPrefix + 'Percent');
+        const container = document.getElementById('live' + idPrefix.charAt(0).toUpperCase() + idPrefix.slice(1));
+        if (box && percentBox && container) {
+          box.innerText = data.value.toFixed(2);
+          const pct = data.percent;
+          const sign = pct >= 0 ? '+' : '';
+          percentBox.innerText = sign + pct.toFixed(2) + '%';
+          container.classList.remove('positive', 'negative');
+          container.classList.add(pct >= 0 ? 'positive' : 'negative');
+        }
+      }
+      updateBox('nifty', liveMarketData.nifty);
+      updateBox('sensex', liveMarketData.sensex);
+      updateBox('bankNifty', liveMarketData.bankNifty);
+    }
+    updateLiveMarketUI();
+
+    function showSuggestions() {
+      const input = document.getElementById("stockSearch").value.toUpperCase();
+      const suggestionBox = document.getElementById("suggestions");
+      suggestionBox.innerHTML = "";
+      if (input.length === 0) {
+        suggestionBox.style.display = "none";
+        return;
+      }
+      const matches = scriptSuggestions.filter(s => s.startsWith(input));
+      matches.forEach(m => {
+        const div = document.createElement("div");
+        div.innerText = m;
+        div.onclick = () => {
+          document.getElementById("stockSearch").value = m;
+          suggestionBox.innerHTML = "";
+          suggestionBox.style.display = "none";
+        };
+        suggestionBox.appendChild(div);
+      });
+      suggestionBox.style.display = matches.length ? "block" : "none";
+    }
+
+    function setInitialAmount() {
+      currentAmount = parseInt(document.getElementById("initAmount").value) || 100000;
+      document.getElementById("currentAmount").innerText = currentAmount.toFixed(2);
+    }
+
+    function randomPrice(base) {
+   
+      const variation = base * 0.05;
+      return +(base + (Math.random() * 2 - 1) * variation).toFixed(2);
+    }
+
+    function generateCandle(base) {
+      const now = Math.floor(Date.now() / 1000);
+      const open = randomPrice(base);
+      const close = randomPrice(open);
+      const high = Math.max(open, close) + Math.random();
+      const low = Math.min(open, close) - Math.random();
+      return { time: now, open, high, low, close };
+    }
+
+    function renderChart(script) {
+      if (!basePrices[script]) {
+        alert("Script not recognized or not supported.");
+        return;
+      }
+      if (chart) chart.remove();
+      const chartElement = document.getElementById("chart");
+      chart = LightweightCharts.createChart(chartElement, {
+        width: chartElement.offsetWidth,
+        height: chartElement.offsetHeight,
+        layout: {
+          backgroundColor: '#ffffff',
+          textColor: '#333',
+          fontSize: 12,
+        },
+        grid: {
+          vertLines: { color: '#eee' },
+          horzLines: { color: '#eee' }
+        },
+        crosshair: {
+          mode: LightweightCharts.CrosshairMode.Normal
+        },
+        rightPriceScale: {
+          borderVisible: true,
+        },
+        timeScale: {
+          borderVisible: true,
+          timeVisible: true,
+          secondsVisible: true
+        }
+      });
+
+      candleSeries = chart.addCandlestickSeries({
+        upColor: '#26a69a',
+        downColor: '#ef5350',
+        borderUpColor: '#26a69a',
+        borderDownColor: '#ef5350',
+        wickUpColor: '#26a69a',
+        wickDownColor: '#ef5350',
+      });
+
+      const base = basePrices[script];
+      candleData = Array.from({ length: 30 }, (_, i) => generateCandle(base));
+      candleSeries.setData(candleData);
+
+      const lastCandle = candleData[candleData.length - 1];
+      priceLine = candleSeries.createPriceLine({
+        price: lastCandle.close,
+        color: '#1e8555',
+        lineWidth: 2,
+        lineStyle: LightweightCharts.LineStyle.Solid,
+        axisLabelVisible: true,
+        title: `₹${lastCandle.close.toFixed(2)}`
+      });
+    }
+
+    function searchStock() {
+      const script = document.getElementById("stockSearch").value.trim().toUpperCase();
+      if (!script) return alert("Enter a valid stock script");
+      if (!basePrices[script]) return alert("Script not recognized");
+      currentScript = script;
+      renderChart(script);
+      if (updateInterval) clearInterval(updateInterval);
+      updateInterval = setInterval(updateMarket, 5000);
+    }
+
+    function buyAtMarketPrice() {
+      const qty = parseInt(document.getElementById("buyMarketQty").value);
+      if (!currentScript || !qty || qty % 25 !== 0) return alert("Invalid buy details");
+      const ltp = candleData[candleData.length - 1].close;
+      const cost = qty * ltp;
+      if (cost > currentAmount) return alert("Insufficient funds");
+      currentAmount -= cost;
+      investments.push({ 
+        script: currentScript, 
+        buyQty: qty, 
+        buyRate: ltp, 
+        sellQty: 0, 
+        sellRate: 0, 
+        ltp, 
+        status: "Bought", 
+        stopLoss: null, 
+        stopLossQty: 0,
+        buyTarget: null,
+        sellTarget: null,
+        sellTargetQty: 0
+      });
+      updateTable();
+    }
+
+    function setBuyTrigger() {
+      const buyPrice = parseFloat(document.getElementById("buyPrice").value);
+      const qty = parseInt(document.getElementById("buyQty").value);
+      const stopLoss = parseFloat(document.getElementById("stopLoss").value);
+      if (!currentScript || !buyPrice || !qty || qty % 25 !== 0) return alert("Invalid target buy details");
+      buyTriggers.push({ script: currentScript, buyPrice, qty, stopLoss, triggered: false });
+      updateTable();
+    }
+
+    function setSellTrigger() {
+      const sellPrice = parseFloat(document.getElementById("sellTargetPrice").value);
+      const sellQty = parseInt(document.getElementById("sellTargetQty").value);
+      if (!currentScript || !sellPrice || !sellQty || sellQty % 25 !== 0) return alert("Invalid sell target details");
+
+      let found = false;
+      for (let inv of investments) {
+        if (inv.script === currentScript) {
+          inv.sellTarget = sellPrice;
+          inv.sellTargetQty = sellQty;
+          found = true;
+          alert(`Sell Target of ₹${sellPrice} set for ${sellQty} units of ${inv.script}`);
+          break;
+        }
+      }
+      if (!found) {
+        alert("No matching investment found to set sell target");
+      }
+      updateTable();
+    }
+
+    function setStopLossTarget() {
+      const stopLoss = parseFloat(document.getElementById("stopLoss").value);
+      const slQty = parseInt(document.getElementById("stopLossQty").value);
+      if (!stopLoss || !slQty || slQty % 25 !== 0) return alert("Invalid stop loss input");
+
+      for (let inv of investments) {
+        const netQty = inv.buyQty - inv.sellQty;
+        if (inv.script === currentScript && netQty >= slQty) {
+          inv.stopLoss = stopLoss;
+          inv.stopLossQty = slQty;
+          alert(`Stop loss of ₹${stopLoss} set for ${slQty} units of ${inv.script}`);
+          break;
+        }
+      }
+
+      updateTable();
+    }
+
+    function sellAtMarketPrice() {
+      const qty = parseInt(document.getElementById("sellQty").value);
+      const ltp = candleData[candleData.length - 1].close;
+      for (let inv of investments) {
+        const available = inv.buyQty - inv.sellQty;
+        if (available >= qty) {
+          inv.sellQty += qty;
+          inv.sellRate = ltp;
+          currentAmount += qty * ltp;
+          break;
+        }
+      }
+      updateTable();
+    }
+
+    function updateMarket() {
+      if (!currentScript) return;
+      const lastClose = candleData[candleData.length - 1].close;
+      const base = basePrices[currentScript];
+      const newCandle = generateCandle(base);
+      candleData.push(newCandle);
+      if (candleData.length > 30) candleData.shift();
+      candleSeries.setData(candleData);
+
+      if (priceLine) candleSeries.removePriceLine(priceLine);
+      priceLine = candleSeries.createPriceLine({
+        price: newCandle.close,
+        color: '#1e8555',
+        lineWidth: 2,
+        lineStyle: LightweightCharts.LineStyle.Solid,
+        axisLabelVisible: true,
+        title: `₹${newCandle.close.toFixed(2)}`
+      });
+
+      const ltp = newCandle.close;
+      document.getElementById("livePrice").innerText = ltp.toFixed(2);
+
+      for (let trg of buyTriggers) {
+        if (!trg.triggered && trg.script === currentScript && ltp <= trg.buyPrice) {
+          const cost = trg.qty * trg.buyPrice;
+          if (cost <= currentAmount) {
+            currentAmount -= cost;
+            investments.push({ 
+              script: trg.script, 
+              buyQty: trg.qty, 
+              buyRate: trg.buyPrice, 
+              sellQty: 0, 
+              sellRate: 0, 
+              ltp, 
+              status: "Auto-Bought", 
+              stopLoss: trg.stopLoss, 
+              stopLossQty: trg.qty,
+              buyTarget: trg.buyPrice,
+              sellTarget: null,
+              sellTargetQty: 0
+            });
+            trg.triggered = true;
+            alert(`Auto-Bought ${trg.script} @ ₹${trg.buyPrice}`);
+          }
+        }
+      }
+      for (let inv of investments) {
+        inv.ltp = ltp;
+        const remaining = inv.buyQty - inv.sellQty;
+        if (inv.stopLoss && inv.stopLossQty && remaining >= inv.stopLossQty && ltp <= inv.stopLoss) {
+          inv.sellQty += inv.stopLossQty;
+          inv.sellRate = ltp;
+          currentAmount += inv.stopLossQty * ltp;
+          inv.status = "SL Executed";
+          inv.stopLossQty = 0;
+          alert(`Stop Loss Hit for ${inv.script}, Sold ${inv.sellQty} @ ₹${ltp}`);
+        }
+      }
+
+      for (let inv of investments) {
+        if (inv.sellTarget && inv.sellTargetQty) {
+          const remaining = inv.buyQty - inv.sellQty;
+          if (remaining >= inv.sellTargetQty && ltp >= inv.sellTarget) {
+            inv.sellQty += inv.sellTargetQty;
+            inv.sellRate = ltp;
+            currentAmount += inv.sellTargetQty * ltp;
+            inv.status = "Sell Target Hit";
+            inv.sellTargetQty = 0;
+            alert(`Sell Target Hit for ${inv.script}, Sold ${inv.sellQty} @ ₹${ltp}`);
+          }
+        }
+      }
+
+      updateTable();
+    }
+
+    function updateTable() {
+      const tbody = document.getElementById("investmentBody");
+      tbody.innerHTML = "";
+      let totalPL = 0;
+
+      for (let trg of buyTriggers) {
+        if (!trg.triggered && trg.script === currentScript) {
+          const ltp = candleData[candleData.length - 1].close;
+          const row = `<tr>
+            <td>${trg.script}</td>
+            <td>${trg.qty}</td>
+            <td>${trg.buyPrice}</td>
+            <td>0</td>
+            <td>-</td>
+            <td>${trg.qty}</td>
+            <td>${ltp}</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>Buy Pending</td>
+            <td>${trg.stopLoss || '-'}</td>
+            <td>${trg.qty}</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>`;
+          tbody.insertAdjacentHTML("beforeend", row);
+        }
+      }
+
+      for (let inv of investments) {
+        const netQty = inv.buyQty - inv.sellQty;
+        const mtm = (netQty * (inv.ltp - inv.buyRate)).toFixed(2);
+        const bpl = (inv.sellQty * (inv.sellRate - inv.buyRate)).toFixed(2);
+        const total = (+mtm + +bpl).toFixed(2);
+        totalPL += +total;
+
+        const buyTargetVal = inv.buyTarget !== null ? inv.buyTarget : '';
+        const sellTargetVal = inv.sellTarget !== null ? inv.sellTarget : '';
+        const sellTargetQtyVal = inv.sellTargetQty || 0;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${inv.script}</td>
+          <td>${inv.buyQty}</td>
+          <td>${inv.buyRate}</td>
+          <td>${inv.sellQty}</td>
+          <td>${inv.sellRate || '-'}</td>
+          <td>${netQty}</td>
+          <td>${inv.ltp}</td>
+          <td>${mtm}</td>
+          <td>${bpl}</td>
+          <td>${total}</td>
+          <td>${inv.status}</td>
+          <td>${inv.stopLoss || '-'}</td>
+          <td>${inv.stopLossQty || '-'}</td>
+          <td>
+            <div class="table-control-group" style="gap:4px;">
+              <input type="number" step="0.1" value="${sellTargetVal}" 
+                style="width:80px; border-radius:6px; border:1px solid #cce5d5; padding:2px 5px;"
+                onchange="editSellTargetPrice('${inv.script}', this.value)" placeholder="Sell Target"/>
+              <input type="number" step="25" value="${sellTargetQtyVal}" 
+                style="width:60px; border-radius:6px; border:1px solid #cce5d5; padding:2px 5px;"
+                onchange="editSellTargetQty('${inv.script}', this.value)" placeholder="Qty"/>
+              <button class="btn-sell-table btn-table" onclick="applySellTarget('${inv.script}')">Sell</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(row);
+      }
+
+      document.getElementById("totalPL").innerText = totalPL.toFixed(2);
+      document.getElementById("currentAmount").innerText = (currentAmount + totalPL).toFixed(2);
+    }
+
+    function editBuyTarget(script, value) {
+      value = parseFloat(value);
+      if (isNaN(value)) return;
+      for (let inv of investments) {
+        if (inv.script === script) {
+          inv.buyTarget = value;
+          break;
+        }
+      }
+    }
+
+    function editSellTargetPrice(script, value) {
+      value = parseFloat(value);
+      if (isNaN(value)) return;
+      for (let inv of investments) {
+        if (inv.script === script) {
+          inv.sellTarget = value;
+          break;
+        }
+      }
+    }
+
+    function editSellTargetQty(script, value) {
+      let qty = parseInt(value);
+      if (isNaN(qty) || qty % 25 !== 0) {
+        alert("Sell target quantity must be a multiple of 25");
+        updateTable();
+        return;
+      }
+      for (let inv of investments) {
+        if (inv.script === script) {
+          inv.sellTargetQty = qty;
+          break;
+        }
+      }
+    }
+
+    function applyBuyTarget(script) {
+      for (let inv of investments) {
+        if (inv.script === script) {
+          if (!inv.buyTarget || inv.buyTarget <= 0) {
+            alert("Invalid buy target price");
+            return;
+          }
+          const qty = inv.buyQty - inv.sellQty;
+          if (qty <= 0) {
+            alert("No available quantity to buy");
+            return;
+          }
+          const cost = qty * inv.buyTarget;
+          if (cost > currentAmount) {
+            alert("Insufficient funds for buy target");
+            return;
+          }
+          currentAmount -= cost;
+          inv.buyQty += qty;
+          inv.buyRate = inv.buyTarget;
+          inv.status = "Bought (Manual)";
+          updateTable();
+          alert(`Bought ${qty} units of ${script} @ ₹${inv.buyTarget}`);
+          break;
+        }
+      }
+    }
+
+    function applySellTarget(script) {
+      for (let inv of investments) {
+        if (inv.script === script) {
+          if (!inv.sellTarget || inv.sellTarget <= 0) {
+            alert("Invalid sell target price");
+            return;
+          }
+          if (!inv.sellTargetQty || inv.sellTargetQty <= 0) {
+            alert("Invalid sell quantity");
+            return;
+          }
+          const available = inv.buyQty - inv.sellQty;
+          if (available < inv.sellTargetQty) {
+            alert("Not enough quantity to sell");
+            return;
+          }
+          inv.sellQty += inv.sellTargetQty;
+          inv.sellRate = inv.sellTarget;
+          currentAmount += inv.sellTargetQty * inv.sellTarget;
+          inv.status = "Sold (Manual)";
+          updateTable();
+          alert(`Sold ${inv.sellTargetQty} units of ${script} @ ₹${inv.sellTarget}`);
+          break;
+        }
+      }
+    }
+
+    function addIndicator(name) { alert(`Add indicator: ${name}`); }
+    function clearIndicators() { alert("Clear all indicators"); }
+
+  </script>
+</body>
+</html>
